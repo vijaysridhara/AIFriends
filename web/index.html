@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="session" content="__SESSION_TOKEN__">
+<title>AI Friends</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="mark">✦</span><div>AI Friends<small>Private workspace</small></div></div>
+  <div class="sidebar-navigation">
+  <div class="section-title"><h2>Your friends</h2><button id="add-friend" aria-label="Add friend">＋</button></div>
+  <nav id="friends" aria-label="Friends"></nav>
+  <div class="section-title"><h2>Conversations</h2><button id="new-chat" aria-label="New conversation">＋</button></div>
+  <nav id="chats" aria-label="Conversations"></nav>
+  <div class="section-title"><h2>Group chats</h2><button id="new-group" aria-label="New group chat">＋</button></div>
+  <nav id="groups" aria-label="Group chats"></nav>
+  <button id="tool-library">Tool library</button>
+  <button id="friend-tools">Friend tools</button>
+  <button id="friend-groups">Friend groups</button>
+  <button id="stories">Stories</button>
+  </div>
+  <footer class="sidebar-footer">
+  <button id="settings" class="settings">⚙ &nbsp; Connection settings</button>
+  <button id="about" aria-haspopup="dialog">About</button>
+  </footer>
+</aside>
+<main>
+  <header class="top"><div id="identity"></div><div class="top-actions"><label id="group-speaker-label" hidden>Reply as <select id="group-speaker"></select></label><label class="speed-control">Text speed <select id="text-speed"><option value="0">Live</option><option value="24">Slow</option><option value="55">Relaxed</option><option value="110">Fast</option></select></label><button id="delegation-button" type="button" hidden>Friend discussion</button><button id="place">Set place</button> <button id="director-note" aria-haspopup="dialog">Director’s note</button> <div id="quick-personality">
+    <button id="personality-button" type="button" aria-expanded="false" aria-controls="personality-panel">Personality</button>
+    <div id="personality-panel" hidden>
+      <label for="personality-text">Personality</label>
+      <textarea id="personality-text" rows="7" maxlength="5000" placeholder="Attitude, moods, family, work, and relationships"></textarea>
+      <span id="personality-status" role="status"></span>
+    </div>
+  </div> <button id="edit-friend">Edit friend</button></div></header>
+  <section id="feed" class="feed" aria-label="Conversation"></section>
+  <form id="composer" class="composer">
+    <label id="photo-draft" hidden>Photo description · Edit before sending
+      <textarea id="photo-description" rows="4" maxlength="3000"></textarea>
+    </label>
+    <label hidden for="message">Message</label><textarea id="message" rows="2" placeholder="Write a message…" required></textarea>
+    <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+    <button id="attach-photo" type="button" hidden>Attach photo</button>
+    <button id="search-web" type="button" hidden>Search web</button>
+    <button id="send-message" class="primary" type="submit">Send</button>
+    <button id="ask-everyone" type="submit" hidden>Ask everyone</button>
+  </form>
+  <div id="notice" role="status"></div>
+</main>
+<aside class="details" id="details">
+  <div id="profile"></div><button id="manage-friend">Manage history and memory</button>
+  <button id="erase-friend-memory">Erase friend memory</button>
+  <div class="section-title"><h2>Images</h2><button id="generate-image">Generate image</button></div>
+  <label id="image-picker" hidden>Generated images <select id="image-select"></select></label>
+  <div id="image-display"></div>
+  <p id="image-status" role="status"></p>
+  <div class="section-title"><h2>Memories</h2><button id="add-memory" aria-label="Add memory">＋</button></div>
+  <div id="memories"></div><div id="suggestions"></div>
+</aside>
+</div>
+<dialog id="editor"><form id="editor-form"><div id="fields"></div><div id="form-error" role="alert"></div><div class="actions"><button type="button" id="close">Cancel</button><button type="submit" class="primary">Save</button></div></form></dialog>
+<dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+  <form method="dialog">
+    <h2 id="confirmation-title">Confirm removal</h2>
+    <p id="confirmation-message"></p>
+    <div class="actions"><button value="cancel" autofocus>Cancel</button><button value="remove" class="primary">Remove</button></div>
+  </form>
+</dialog>
+<dialog id="photo-history-preview" aria-labelledby="photo-history-title">
+  <h2 id="photo-history-title">Photo description</h2>
+  <img id="photo-history-image" alt="Attached photo" hidden>
+  <p id="photo-history-status" role="status" hidden></p>
+  <p id="photo-history-description"></p>
+  <form method="dialog" class="actions"><button autofocus>Close</button></form>
+</dialog>
+<dialog id="image-preview" aria-label="Enlarged generated image">
+  <form method="dialog"><button autofocus>Close</button></form>
+  <img id="preview-image" alt="">
+</dialog>
+<dialog id="delegation-dialog" aria-labelledby="delegation-title">
+  <header><h2 id="delegation-title">Friend discussion</h2></header>
+  <p id="delegation-task"></p>
+  <p id="delegation-status" role="status"></p>
+  <section id="delegation-feed" aria-label="Discussion transcript" tabindex="0"></section>
+  <form id="delegation-note-form">
+    <label>Direct the next reply from <select id="delegation-speaker"></select></label>
+    <label>Director’s note <textarea id="delegation-note" rows="2" maxlength="600"></textarea></label>
+    <button type="submit">Save note</button>
+  </form>
+  <p id="delegation-error" role="alert"></p>
+  <footer><button id="delegation-stop" type="button">Stop discussion</button>
+    <button id="delegation-close" type="button">Close</button></footer>
+</dialog>
+</body>
+</html>

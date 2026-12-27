@@ -1,0 +1,27 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Build and packaging output
+build/
+dist/
+runtime/
+
+# Local libraries, including backups and SQLite sidecars
+*.sqlite*
+*.db
+*.db-*
+*.db.*
+
+# Local credentials and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db
